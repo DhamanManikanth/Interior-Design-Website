@@ -34,8 +34,6 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
-  <!-- Cloudflare Turnstile -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -388,7 +386,7 @@
             <form
               class="contact__form"
               id="contact-form"
-              action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+              action="https://script.google.com/macros/s/AKfycbywkgvu065NSVdXOAuBACIInMizbiI_js-3hynXrmh2_LpSZ16BWK0Qps_wXFqWAP8Uxg/exec"
               method="POST"
               novalidate
             >
@@ -466,10 +464,6 @@
                   required
                 ></textarea>
                 <span class="form-error" id="message-error" role="alert"></span>
-              </div>
-
-              <div class="form-group">
-                <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="light"></div>
               </div>
 
               <button type="submit" class="btn btn--primary btn--full" id="submit-btn">Send Inquiry</button>

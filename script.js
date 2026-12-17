@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isValid) return;
 
       const actionUrl = contactForm.getAttribute('action') || '';
-      const isPlaceholderEndpoint = actionUrl.includes('YOUR_FORMSPREE_ID');
+      const isGoogleScript = actionUrl.includes('script.google.com');
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -238,7 +238,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        if (!isPlaceholderEndpoint) {
+        if (isGoogleScript) {
+          const rawPhone = phoneField.value.trim();
+          const safePhone = /^[+=@-]/.test(rawPhone) ? `'${rawPhone}` : rawPhone;
+          const payload = new URLSearchParams({
+            name: nameVal,
+            phone: safePhone,
+            email: emailVal,
+            projectType: projectTypeField.value,
+            message: messageVal,
+          });
+
+          await fetch(actionUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: payload,
+          });
+        } else if (actionUrl && !actionUrl.includes('YOUR_FORMSPREE_ID')) {
           const response = await fetch(actionUrl, {
             method: 'POST',
             body: new FormData(contactForm),
@@ -253,9 +269,12 @@ document.addEventListener('DOMContentLoaded', () => {
         lastSubmitTime = Date.now();
         contactForm.reset();
         if (formSuccess) {
-          formSuccess.textContent = 'Thank you for reaching out. Your inquiry has been received—our team will connect with you shortly.';
+          formSuccess.textContent = 'Thank you for reaching out. Your inquiry has been sent—refreshing page...';
           formSuccess.hidden = false;
         }
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
       } catch {
         if (formErrorBanner) {
           formErrorBanner.textContent = 'Unable to send your inquiry right now. Please try WhatsApp or call +91 98490 12345.';
